@@ -295,6 +295,19 @@ async function runTests() {
     'Optimiza los objetivos táctiles (touch-manipulation y touch targets >= 44px) para navegación móvil'
   );
 
+  // Test 19: Compact banner and scroll down indicator
+  assert(
+    dashboardRaw.includes('min-h-[135px]') && !dashboardRaw.includes('min-h-[240px]'),
+    'El banner principal del dashboard está optimizado para ocupar menor espacio vertical (min-h-[135px])'
+  );
+  assert(
+    dashboardRaw.includes('ChevronDown') &&
+      dashboardRaw.includes('animate-ping') &&
+      dashboardRaw.includes('animate-bounce') &&
+      dashboardRaw.includes('showScrollPrompt'),
+    'Integra indicador flotante interactivo de scroll hacia abajo con icono de flecha y pulsos'
+  );
+
   console.log(`\nResumen: ${passed} pasadas, ${failed} fallidas`);
   if (failed > 0) {
     process.exit(1);

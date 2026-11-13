@@ -39,7 +39,7 @@ export default async function AltosDptoGuestGuidePage() {
     <div className="min-h-screen min-h-dvh overflow-x-hidden bg-[#F9F5EB] px-4 py-6 text-[#2D4059] sm:py-10">
       <div className="mx-auto max-w-[480px] space-y-4">
         {/* Cabecera / Tarjeta fotográfica estilo App */}
-        <header className="relative min-h-[240px] overflow-hidden rounded-[20px] border border-[#2D4059]/10 bg-[#002B5B] text-center text-white shadow-sm sm:min-h-[260px]">
+        <header className="relative min-h-[160px] overflow-hidden rounded-[20px] border border-[#2D4059]/10 bg-[#002B5B] text-center text-white shadow-sm sm:min-h-[200px]">
           <Image
             src={altosDptoGuide.coverImage}
             alt="Altos del Talampaya Dpto"
@@ -49,24 +49,24 @@ export default async function AltosDptoGuestGuidePage() {
             className="object-cover opacity-50"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#002B5B]/90 via-[#002B5B]/50 to-transparent" />
-          <div className="relative flex min-h-[240px] flex-col justify-end p-5 sm:min-h-[260px] sm:p-7">
+          <div className="relative flex min-h-[160px] flex-col items-center justify-center p-4 sm:min-h-[200px] sm:p-6">
             {altosDptoGuide.logo && (
-              <div className="mx-auto mb-3 flex h-18 w-18 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur-sm">
+              <div className="mb-2 flex h-13 w-13 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/95 p-1.5 shadow-lg backdrop-blur-sm">
                 <Image
                   src={altosDptoGuide.logo}
                   alt="Logo Altos del Talampaya"
-                  width={72}
-                  height={72}
+                  width={56}
+                  height={56}
                   priority
                   className="h-full w-full object-contain"
                 />
               </div>
             )}
-            <h1 className="font-headline text-xl font-bold uppercase tracking-wide text-white drop-shadow-md sm:text-2xl md:text-3xl">
+            <h1 className="font-headline text-lg font-bold uppercase tracking-wide text-white drop-shadow-md sm:text-2xl">
               {altosDptoGuide.propertyName}
             </h1>
-            <div className="mx-auto my-2.5 h-0.5 w-16 rounded-full bg-[#EA5455]" />
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+            <div className="mx-auto my-1.5 h-0.5 w-12 rounded-full bg-[#EA5455]" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-xs">
               Guía de bienvenida · Villa Unión
             </p>
           </div>

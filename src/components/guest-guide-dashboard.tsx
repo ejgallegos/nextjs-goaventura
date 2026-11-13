@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   Compass,
   Copy,
   ExternalLink,
@@ -54,6 +55,7 @@ type GuideView =
 export default function GuestGuideDashboard({ privateDetails }: GuestGuideDashboardProps) {
   const [currentView, setCurrentView] = useState<GuideView>('menu');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showScrollPrompt, setShowScrollPrompt] = useState(true);
 
   // Sincronizar hash con la vista activa para navegación nativa móvil
   useEffect(() => {
@@ -88,6 +90,45 @@ export default function GuestGuideDashboard({ privateDetails }: GuestGuideDashbo
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // Controlar indicador de scroll hacia abajo (efecto pulso hasta llegar abajo)
+  useEffect(() => {
+    if (currentView !== 'menu') {
+      setShowScrollPrompt(false);
+      return;
+    }
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      // Si el contenido cabe completamente sin necesidad de scroll
+      if (docHeight <= windowHeight + 30) {
+        setShowScrollPrompt(false);
+        return;
+      }
+
+      // Ocultar si el usuario llegó cerca del final (a menos de 90px del fondo)
+      if (scrollY + windowHeight >= docHeight - 90) {
+        setShowScrollPrompt(false);
+      } else if (scrollY < 80) {
+        // Volver a mostrar si retorna arriba
+        setShowScrollPrompt(true);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentView]);
+
+  const handleScrollDown = () => {
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: 'smooth',
+    });
+  };
+
   const navigateTo = (view: GuideView) => {
     if (view === 'menu') {
       window.location.hash = '';
@@ -118,8 +159,8 @@ export default function GuestGuideDashboard({ privateDetails }: GuestGuideDashbo
       {currentView === 'menu' ? (
         /* VISTA PRINCIPAL: MENÚ EN MOSAICO (TILES) ESTILO DEMO */
         <div className="mx-auto max-w-[490px] px-3.5 py-3 sm:px-4 sm:py-6">
-          {/* Tarjeta de Portada con Foto */}
-          <header className="relative min-h-[240px] overflow-hidden rounded-[20px] bg-[#002B5B] text-center text-white shadow-sm sm:min-h-[260px]">
+          {/* Tarjeta de Portada con Foto (diseño compacto optimizado para mobile) */}
+          <header className="relative min-h-[135px] overflow-hidden rounded-[20px] bg-[#002B5B] text-center text-white shadow-sm sm:min-h-[175px]">
             <Image
               src={altosDptoGuide.coverImage}
               alt="Altos del Talampaya Dpto"
@@ -129,31 +170,31 @@ export default function GuestGuideDashboard({ privateDetails }: GuestGuideDashbo
               className="object-cover opacity-50"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#002B5B]/90 via-[#002B5B]/50 to-transparent" />
-            <div className="relative flex min-h-[240px] flex-col justify-end p-5 sm:min-h-[260px] sm:p-7">
+            <div className="relative flex min-h-[135px] flex-col items-center justify-center px-4 py-3 sm:min-h-[175px] sm:px-6 sm:py-5">
               {altosDptoGuide.logo && (
-                <div className="mx-auto mb-3 flex h-18 w-18 sm:h-20 sm:w-20 items-center justify-center rounded-2xl bg-white/95 p-2 shadow-lg backdrop-blur-sm">
+                <div className="mb-1.5 flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center rounded-xl bg-white/95 p-1.5 shadow-md backdrop-blur-sm">
                   <Image
                     src={altosDptoGuide.logo}
                     alt="Logo Altos del Talampaya"
-                    width={72}
-                    height={72}
+                    width={44}
+                    height={44}
                     priority
                     className="h-full w-full object-contain"
                   />
                 </div>
               )}
-              <h1 className="font-headline text-xl font-bold uppercase tracking-wider text-white drop-shadow-md sm:text-2xl md:text-3xl">
+              <h1 className="font-headline text-base font-bold uppercase tracking-wider text-white drop-shadow-sm sm:text-xl">
                 {altosDptoGuide.propertyName}
               </h1>
-              <div className="mx-auto my-2.5 h-0.5 w-16 rounded-full bg-[#EA5455]" />
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+              <div className="my-1 h-0.5 w-10 rounded-full bg-[#EA5455]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90 sm:text-xs">
                 Guía de bienvenida · Villa Unión
               </p>
             </div>
           </header>
 
           {/* Acceso Rápido Wi-Fi y Llaves */}
-          <div className="my-3.5 flex items-center justify-between gap-2.5 rounded-[16px] border border-[#2D4059]/15 bg-white p-3 sm:px-4 sm:py-3.5 shadow-xs">
+          <div className="my-2.5 sm:my-3.5 flex items-center justify-between gap-2.5 rounded-[16px] border border-[#2D4059]/15 bg-white p-2.5 sm:p-3 sm:px-4 shadow-xs">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#EA5455]/10 text-[#EA5455]">
                 <KeyRound className="h-4 w-4" />
@@ -766,6 +807,30 @@ export default function GuestGuideDashboard({ privateDetails }: GuestGuideDashbo
               </div>
             )}
           </main>
+        </div>
+      )}
+
+      {/* Indicador flotante de scroll hacia abajo con efecto de pulso */}
+      {currentView === 'menu' && (
+        <div
+          className={`pointer-events-none fixed bottom-[max(5.1rem,calc(4.6rem+env(safe-area-inset-bottom)))] left-1/2 -translate-x-1/2 z-30 transition-all duration-300 ${
+            showScrollPrompt ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
+          }`}
+          aria-hidden={!showScrollPrompt}
+        >
+          <button
+            type="button"
+            onClick={handleScrollDown}
+            className="pointer-events-auto touch-manipulation inline-flex items-center gap-1.5 rounded-full bg-[#002B5B]/95 px-3.5 py-1.5 text-xs font-bold text-white shadow-lg backdrop-blur-md border border-white/20 transition-all hover:bg-[#002B5B] active:scale-95 animate-bounce"
+            aria-label="Deslizar hacia abajo para ver más opciones"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#EA5455] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#EA5455]" />
+            </span>
+            <span>Deslizá para ver más</span>
+            <ChevronDown className="h-3.5 w-3.5 text-white" />
+          </button>
         </div>
       )}
 
