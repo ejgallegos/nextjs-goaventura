@@ -66,8 +66,8 @@ describe('availability admin UI boundaries', () => {
     expect(markup).toContain('min="');
     expect(markup).toContain('motion-reduce:transition-none');
     expect(markup).toContain('Información estimada');
-    expect(markup).toContain('Fuentes ICS');
-    expect(markup).toContain('Sincronizar todas');
+    expect(markup).toContain('Administrar fuentes');
+    expect(markup).toContain('/admin/disponibilidad/fuentes');
     expect(markup).not.toContain('v1.secret-ciphertext');
     expect(markup).not.toContain('feed.ics');
   });
