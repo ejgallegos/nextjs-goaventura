@@ -21,6 +21,7 @@ export interface Accommodation {
     lng: number;
   };
   capacity: string;
+  maxCapacity: number;
   bedrooms?: number;
   bathrooms?: number;
   services: string[];
@@ -68,6 +69,7 @@ WiFi de alta velocidad para que estés conectado con tus seres queridos o trabaj
       lng: -68.2266014,
     },
     capacity: '2 personas',
+    maxCapacity: 2,
     bedrooms: 1,
     bathrooms: 1,
     services: [
@@ -138,6 +140,7 @@ A solo minutos del centro de Villa Unión y en la entrada de la ciudad, fácil a
       lng: -68.2230544,
     },
     capacity: '6-8 personas',
+    maxCapacity: 8,
     bedrooms: 3,
     bathrooms: 2,
     services: [
@@ -212,6 +215,7 @@ Cerca del centro pero en un entorno tranquilo. Fácil acceso a restaurantes, sup
       lng: -68.2252748,
     },
     capacity: '2 personas',
+    maxCapacity: 2,
     bedrooms: 1,
     bathrooms: 1,
     services: [
@@ -279,6 +283,7 @@ Contás con aire acondicionado, Wi-Fi gratis y estacionamiento privado gratuito 
       lng: -68.2228345,
     },
     capacity: '2-4 personas',
+    maxCapacity: 4,
     bedrooms: 2,
     bathrooms: 1,
     services: [
@@ -343,6 +348,7 @@ Dispone de cochera y Wi-Fi.
       lng: -68.2255025,
     },
     capacity: '2 personas',
+    maxCapacity: 2,
     bedrooms: 1,
     bathrooms: 1,
     services: [
